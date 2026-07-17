@@ -3,6 +3,7 @@ import folium
 from folium import GeoJson, GeoJsonTooltip, GeoJsonPopup, LayerControl
 from streamlit_folium import folium_static
 import json
+import os
 
 st.set_page_config(page_title="Aksesibilitas Taman Bermain & Kerentanan Anak Banten", layout="wide")
 
@@ -45,7 +46,7 @@ st.markdown("""
 # -----------------------------
 # Load semua file GeoJSON
 # -----------------------------
-DATA_DIR = "geojson_export"
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "geojson_export")
 
 def load_geojson(filename):
     with open(f"{DATA_DIR}/{filename}", encoding="utf-8") as f:
